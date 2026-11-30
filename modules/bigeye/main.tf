@@ -723,6 +723,24 @@ resource "aws_vpc_security_group_ingress_rule" "external_alb_ingress_cidrs_https
   cidr_ipv4         = each.value
 }
 
+resource "aws_vpc_security_group_ingress_rule" "external_alb_ingress_extra_cidrs_http" {
+  for_each          = var.create_security_groups ? toset(var.external_ingress_extra_cidrs) : toset([])
+  security_group_id = aws_security_group.external_alb[0].id
+  from_port         = 80
+  to_port           = 80
+  ip_protocol       = "TCP"
+  cidr_ipv4         = each.value
+}
+
+resource "aws_vpc_security_group_ingress_rule" "external_alb_ingress_extra_cidrs_https" {
+  for_each          = var.create_security_groups ? toset(var.external_ingress_extra_cidrs) : toset([])
+  security_group_id = aws_security_group.external_alb[0].id
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "TCP"
+  cidr_ipv4         = each.value
+}
+
 resource "aws_lb" "external_alb" {
   name               = "${local.name}-external"
   internal           = var.internet_facing ? false : true
