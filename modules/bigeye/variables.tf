@@ -78,6 +78,12 @@ variable "external_ingress_cidrs" {
   default     = ["0.0.0.0/0"]
 }
 
+variable "external_ingress_extra_cidrs" {
+  description = "More CIDRs allowed to the external and temporal load balancers, on top of external_ingress_cidrs. Their rules are keyed by CIDR, so adding or removing one doesn't touch the rules for any other CIDR"
+  type        = list(string)
+  default     = []
+}
+
 variable "external_restricted_paths" {
   description = "Path patterns on the external load balancer that only external_restricted_paths_allowed_cidrs may reach; everyone else gets a 403"
   type        = list(string)
