@@ -1,3 +1,12 @@
+# [29.8.0](https://github.com/bigeyedata/terraform-modules/compare/v29.7.0...v29.8.0) (2026-11-30)
+
+
+### Features
+
+* adding an ingress cidr shifts every later index-keyed rule, including customer ranges ([043ad6a](https://github.com/bigeyedata/terraform-modules/commit/043ad6a3119a84ba66845bbc38e567b31eadc087))
+
+
+
 # [29.7.0](https://github.com/bigeyedata/terraform-modules/compare/v29.6.0...v29.7.0) (2026-11-26)
 
 
