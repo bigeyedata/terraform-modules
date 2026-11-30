@@ -50,11 +50,19 @@ jobs:
         run: gh pr create --base ${{ github.ref_name }} --head update-image-tag-${{ inputs.tag }} --title "Update image tag in examples to ${{ inputs.tag }}" --body "Created by action ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.DEPLOYMENTS_SERVICE_APP_ID }}
+          private-key: ${{ secrets.DEPLOYMENTS_SERVICE_APP_PRIVATE_KEY }}
+          repositories: |
+            terraform-modules
+          permission-pull-requests: write
       - name: approve pr
         run: |
           gh pr review "update-image-tag-${{ inputs.tag }}" --approve
         env:
-          GH_TOKEN: ${{ secrets.BIGEYE_SRE_BOT_GH_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
       - name: merge PR with updates
         id: merge-pr
         run: |
