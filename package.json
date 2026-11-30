@@ -1,6 +1,6 @@
 {
   "name": "terraform-modules",
-  "version": "29.7.0",
+  "version": "29.8.0",
   "description": "",
   "scripts": {
     "prepare": "husky install",
