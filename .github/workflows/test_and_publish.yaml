@@ -126,6 +126,7 @@ jobs:
             semantic-data-platform
           permission-pull-requests: write
           permission-actions: write
+          permission-contents: read
       - name: approve pr
         if: ${{ steps.changelog.outputs.skipped == 'false' }}
         run: |
