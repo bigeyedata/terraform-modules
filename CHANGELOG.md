@@ -1,3 +1,12 @@
+## [29.8.1](https://github.com/bigeyedata/terraform-modules/compare/v29.8.0...v29.8.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* alb listeners don't use a fips tls policy ([fff1536](https://github.com/bigeyedata/terraform-modules/commit/fff15360d85e6ba45256e2c01e07a28e24399ea5))
+
+
+
 # [29.8.0](https://github.com/bigeyedata/terraform-modules/compare/v29.7.0...v29.8.0) (2026-11-30)
 
 
