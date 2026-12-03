@@ -779,7 +779,7 @@ resource "aws_lb_listener" "https_external" {
   port              = 443
   protocol          = "HTTPS"
   certificate_arn   = local.acm_certificate_arn
-  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  ssl_policy        = var.alb_ssl_policy
   default_action {
     type = "fixed-response"
 
@@ -865,7 +865,7 @@ resource "aws_lb_listener" "https_internal" {
   port              = 443
   protocol          = "HTTPS"
   certificate_arn   = local.acm_certificate_arn
-  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  ssl_policy        = var.alb_ssl_policy
   default_action {
     type = "fixed-response"
 
