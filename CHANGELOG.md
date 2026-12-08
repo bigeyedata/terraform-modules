@@ -1,3 +1,12 @@
+## [29.8.2](https://github.com/bigeyedata/terraform-modules/compare/v29.8.1...v29.8.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* alb stickiness on web and haproxy sets an AWSALB cookie without secure or httponly flags ([#825](https://github.com/bigeyedata/terraform-modules/issues/825)) ([65b42b6](https://github.com/bigeyedata/terraform-modules/commit/65b42b6915ee1717c6303faef755a8be0a62ac4e))
+
+
+
 ## [29.8.1](https://github.com/bigeyedata/terraform-modules/compare/v29.8.0...v29.8.1) (2026-12-03)
 
 
