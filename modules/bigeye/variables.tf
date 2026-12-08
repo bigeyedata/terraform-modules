@@ -422,7 +422,7 @@ variable "redis_maintenance_window" {
 variable "alb_ssl_policy" {
   description = "Name of the SSL Policy for the listener"
   type        = string
-  default     = "ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04"
+  default     = "ELBSecurityPolicy-TLS13-1-2-FIPS-PQ-2025-09"
 }
 
 variable "acm_certificate_arn" {
