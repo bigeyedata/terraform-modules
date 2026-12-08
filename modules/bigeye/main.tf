@@ -928,7 +928,7 @@ module "haproxy" {
   healthcheck_interval                   = 15
   healthcheck_timeout                    = 5
   healthcheck_unhealthy_threshold        = 3
-  lb_stickiness_enabled                  = true
+  lb_stickiness_enabled                  = false
   lb_deregistration_delay                = 900
   load_balancing_anomaly_mitigation      = false
 
@@ -1077,7 +1077,7 @@ module "web" {
   healthcheck_path                       = "/next-status"
   healthcheck_interval                   = 15
   healthcheck_unhealthy_threshold        = 3
-  lb_stickiness_enabled                  = true
+  lb_stickiness_enabled                  = false
   lb_deregistration_delay                = 30
   load_balancing_anomaly_mitigation      = false
 
