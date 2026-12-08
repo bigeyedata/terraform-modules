@@ -1,3 +1,12 @@
+## [29.8.3](https://github.com/bigeyedata/terraform-modules/compare/v29.8.2...v29.8.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* alb listeners only offer classical ecdhe, exposing traffic to store-now-decrypt-later ([#824](https://github.com/bigeyedata/terraform-modules/issues/824)) ([c03e232](https://github.com/bigeyedata/terraform-modules/commit/c03e23224825cd176180d09bc4286cf94add3b84))
+
+
+
 ## [29.8.2](https://github.com/bigeyedata/terraform-modules/compare/v29.8.1...v29.8.2) (2026-12-08)
 
 
