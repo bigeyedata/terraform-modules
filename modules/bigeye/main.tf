@@ -682,6 +682,7 @@ module "s3_buckets" {
   name                              = each.value["type"] == "models" ? local.models_bucket_name : "${local.name}-${each.value["type"]}"
   retention_days                    = each.value["retention_days"]
   random_bucket_name_suffix_enabled = !(local.models_bucket_has_name_override && each.value["type"] == "models")
+  secure_transport_policy_enabled   = !(each.value["type"] == "static-assets" && var.cloudfront_enabled && var.cloudfront_static_asset_serve_from_s3)
   tags                              = merge(local.tags, { app = each.value["type"] == "static-assets" ? "web" : "datawatch" })
 }
 
