@@ -1,3 +1,12 @@
+# [29.10.0](https://github.com/bigeyedata/terraform-modules/compare/v29.9.0...v29.10.0) (2026-12-09)
+
+
+### Features
+
+* keep solr logs for 365 days for the vanta server log retention test ([#829](https://github.com/bigeyedata/terraform-modules/issues/829)) ([7c23410](https://github.com/bigeyedata/terraform-modules/commit/7c23410cc6f00bc86d8e5376296d15b8e817fe7a))
+
+
+
 # [29.9.0](https://github.com/bigeyedata/terraform-modules/compare/v29.8.3...v29.9.0) (2026-12-09)
 
 

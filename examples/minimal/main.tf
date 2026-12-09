@@ -1,5 +1,5 @@
 module "bigeye" {
-  source      = "git::https://github.com/bigeyedata/terraform-modules//modules/bigeye?ref=v29.9.0"
+  source      = "git::https://github.com/bigeyedata/terraform-modules//modules/bigeye?ref=v29.10.0"
   environment = "test"
   instance    = "bigeye"
 
