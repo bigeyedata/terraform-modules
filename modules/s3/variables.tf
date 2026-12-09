@@ -26,3 +26,9 @@ EOF
   type        = bool
   default     = true
 }
+
+variable "secure_transport_policy_enabled" {
+  description = "Attach a bucket policy that denies requests not made over HTTPS. Disable only when the caller manages the bucket policy itself and includes the same deny statement."
+  type        = bool
+  default     = true
+}

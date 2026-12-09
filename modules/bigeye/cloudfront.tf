@@ -53,18 +53,30 @@ resource "aws_s3_bucket_policy" "static_assets_cloudfront_read" {
   bucket = module.s3_buckets["static-assets"].id
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [{
-      Sid       = "AllowCloudFrontReadViaOAC"
-      Effect    = "Allow"
-      Principal = { Service = "cloudfront.amazonaws.com" }
-      Action    = "s3:GetObject"
-      Resource  = "${module.s3_buckets["static-assets"].arn}/*"
-      Condition = {
-        StringEquals = {
-          "AWS:SourceArn" = module.cloudfront[0].cloudfront_distribution_arn
+    Statement = [
+      {
+        Sid       = "AllowCloudFrontReadViaOAC"
+        Effect    = "Allow"
+        Principal = { Service = "cloudfront.amazonaws.com" }
+        Action    = "s3:GetObject"
+        Resource  = "${module.s3_buckets["static-assets"].arn}/*"
+        Condition = {
+          StringEquals = {
+            "AWS:SourceArn" = module.cloudfront[0].cloudfront_distribution_arn
+          }
         }
-      }
-    }]
+      },
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource  = [module.s3_buckets["static-assets"].arn, "${module.s3_buckets["static-assets"].arn}/*"]
+        Condition = {
+          Bool = { "aws:SecureTransport" = "false" }
+        }
+      },
+    ]
   })
 }
 
