@@ -1,3 +1,12 @@
+# [29.9.0](https://github.com/bigeyedata/terraform-modules/compare/v29.8.3...v29.9.0) (2026-12-09)
+
+
+### Features
+
+* deny non-https requests on stack s3 buckets so the vanta s3 https-only test passes ([#828](https://github.com/bigeyedata/terraform-modules/issues/828)) ([aaf720e](https://github.com/bigeyedata/terraform-modules/commit/aaf720e5b13ca168fe688b80b2927df300d4786d))
+
+
+
 ## [29.8.3](https://github.com/bigeyedata/terraform-modules/compare/v29.8.2...v29.8.3) (2026-12-08)
 
 
