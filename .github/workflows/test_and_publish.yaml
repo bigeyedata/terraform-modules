@@ -123,7 +123,7 @@ jobs:
           private-key: ${{ secrets.DEPLOYMENTS_SERVICE_APP_PRIVATE_KEY }}
           repositories: |
             terraform-modules
-            semantic-data-platform
+            deployments-service
           permission-pull-requests: write
           permission-actions: write
           permission-contents: read
@@ -149,10 +149,10 @@ jobs:
           tag: ${{ steps.changelog.outputs.tag }}
           name: ${{ steps.changelog.outputs.tag }}
           body: ${{ steps.changelog.outputs.clean_changelog }}
-      - name: notify SDP
+      - name: open the module bump PRs in infra-as-code
         if: ${{ steps.changelog.outputs.skipped == 'false' }}
         run: |
-          gh workflow run "TF Bump Module Version" -R "bigeyedata/semantic-data-platform" --field "version=${{ steps.changelog.outputs.tag }}"
+          gh workflow run bump-module.yml -R "bigeyedata/deployments-service" --field "version=${{ steps.changelog.outputs.tag }}"
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
       - name: failure - delete branch and tag
