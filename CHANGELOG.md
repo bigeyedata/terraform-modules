@@ -1,3 +1,12 @@
+# [29.11.0](https://github.com/bigeyedata/terraform-modules/compare/v29.10.0...v29.11.0) (2026-12-14)
+
+
+### Features
+
+* create a link token secret for datawatch ([93e9401](https://github.com/bigeyedata/terraform-modules/commit/93e94011d01a127deae4ff0043b6b2a939accdd4))
+
+
+
 # [29.10.0](https://github.com/bigeyedata/terraform-modules/compare/v29.9.0...v29.10.0) (2026-12-09)
 
 
