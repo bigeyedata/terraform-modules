@@ -452,6 +452,12 @@ variable "temporal_namespace" {
   default     = "default"
 }
 
+variable "rds_client_tls_enabled" {
+  description = "Connect datawatch and Temporal to their MySQL databases over TLS. Turn this on before setting require_secure_transport on the RDS parameter groups."
+  type        = bool
+  default     = false
+}
+
 variable "temporal_use_default_certificates" {
   description = "whether to use default certificates"
   type        = bool

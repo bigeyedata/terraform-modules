@@ -390,6 +390,10 @@ locals {
       SQL_MAX_IDLE_CONNS                     = "10"
     },
     local.temporal_visibility_env_vars,
+    var.rds_client_tls_enabled ? {
+      SQL_TLS_ENABLED       = "true"
+      SQL_HOST_VERIFICATION = "false"
+    } : {},
   )
 
   temporal_component_common_env_vars = {
