@@ -1,3 +1,12 @@
+# [29.12.0](https://github.com/bigeyedata/terraform-modules/compare/v29.11.0...v29.12.0) (2026-12-15)
+
+
+### Features
+
+* add rds_client_tls_enabled so datawatch and temporal can connect to mysql over tls ([77abb91](https://github.com/bigeyedata/terraform-modules/commit/77abb914b76f3b76c76b0a6d278107c2b58618ae))
+
+
+
 # [29.11.0](https://github.com/bigeyedata/terraform-modules/compare/v29.10.0...v29.11.0) (2026-12-14)
 
 
