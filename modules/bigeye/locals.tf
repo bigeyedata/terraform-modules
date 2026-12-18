@@ -159,21 +159,30 @@ locals {
       # Used to store trained models for Authresholds
       "type" : "models"
       "retention_days" : 45
+      "expiration_enabled" : true
       }, {
       # Agent large payloads are published here via datawatch.  This is also being used as general
       # purpose storage going forward so other features do write to this bucket as well.
       "type" : "large-payload"
       "retention_days" : 7
+      "expiration_enabled" : true
       }, {
       # MCP gateway service publishes telemetry here via datawatch.
       "type" : "mcp-gateway"
       "retention_days" : 30
+      "expiration_enabled" : true
+      }, {
+      # Permanent storage for objects that must not expire (lineage snapshots, dataset exports, etc.)
+      "type" : "long-lived"
+      "retention_days" : null
+      "expiration_enabled" : false
     }
     ], var.static_asset_bucket_enabled ? [{
       "type" : "static-assets"
       "retention_days" : 30
+      "expiration_enabled" : true
   }] : [])
-  datawatch_buckets = ["large-payload", "mcp-gateway"]
+  datawatch_buckets = ["large-payload", "mcp-gateway", "long-lived"]
 
   # Docker image tags
   haproxy_image_tag      = coalesce(var.haproxy_image_tag, var.image_tag)

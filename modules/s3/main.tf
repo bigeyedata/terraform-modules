@@ -31,15 +31,16 @@ resource "aws_s3_bucket_public_access_block" "this" {
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "this" {
+  count  = var.expiration_enabled ? 1 : 0
   bucket = aws_s3_bucket.this.id
   rule {
     id     = "ExpireOld"
     status = "Enabled"
     expiration {
-      days = var.retention_days
+      days = coalesce(var.retention_days, 1)
     }
     noncurrent_version_expiration {
-      noncurrent_days = var.retention_days
+      noncurrent_days = coalesce(var.retention_days, 1)
     }
     filter {}
   }

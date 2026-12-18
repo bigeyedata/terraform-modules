@@ -10,12 +10,19 @@ variable "tags" {
 }
 
 variable "retention_days" {
-  description = "Retention period in days"
+  description = "Retention period in days. Required when expiration_enabled is true."
   type        = number
+  default     = null
   validation {
-    condition     = var.retention_days > 0
+    condition     = var.retention_days == null || var.retention_days > 0
     error_message = "retention_days must be a positive integer."
   }
+}
+
+variable "expiration_enabled" {
+  description = "Whether to configure a lifecycle expiration rule. Set to false for permanent storage with no TTL."
+  type        = bool
+  default     = true
 }
 
 variable "random_bucket_name_suffix_enabled" {

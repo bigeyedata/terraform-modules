@@ -681,6 +681,7 @@ module "s3_buckets" {
   source                            = "../s3"
   name                              = each.value["type"] == "models" ? local.models_bucket_name : "${local.name}-${each.value["type"]}"
   retention_days                    = each.value["retention_days"]
+  expiration_enabled                = each.value["expiration_enabled"]
   random_bucket_name_suffix_enabled = !(local.models_bucket_has_name_override && each.value["type"] == "models")
   secure_transport_policy_enabled   = !(each.value["type"] == "static-assets" && var.cloudfront_enabled && var.cloudfront_static_asset_serve_from_s3)
   tags                              = merge(local.tags, { app = each.value["type"] == "static-assets" ? "web" : "datawatch" })
@@ -2140,6 +2141,7 @@ locals {
     PORT        = var.datawatch_port
 
     AGENT_LARGE_PAYLOAD_BUCKET_NAME = module.s3_buckets["large-payload"].id
+    STORAGE_BUCKET_NAME             = module.s3_buckets["long-lived"].id
     AWS_REGION                      = local.aws_region
     DEPLOY_TYPE                     = "AWS"
 
