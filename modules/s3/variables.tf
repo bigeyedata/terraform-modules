@@ -10,7 +10,7 @@ variable "tags" {
 }
 
 variable "retention_days" {
-  description = "Retention period in days. When expiration_enabled is false, this value is not used but must still be provided."
+  description = "Retention period in days. Always applied to noncurrent object versions. Also applied to current versions when expiration_enabled is true."
   type        = number
   validation {
     condition     = var.retention_days > 0
@@ -19,7 +19,7 @@ variable "retention_days" {
 }
 
 variable "expiration_enabled" {
-  description = "Whether to configure a lifecycle expiration rule. Set to false for permanent storage with no TTL."
+  description = "Whether to expire current object versions after retention_days days. When false, current versions are kept indefinitely; noncurrent versions still expire after retention_days days."
   type        = bool
   default     = true
 }
