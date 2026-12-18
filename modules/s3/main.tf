@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.1"
+  required_version = ">= 1.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -31,13 +31,15 @@ resource "aws_s3_bucket_public_access_block" "this" {
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "this" {
-  count  = var.expiration_enabled ? 1 : 0
   bucket = aws_s3_bucket.this.id
   rule {
     id     = "ExpireOld"
     status = "Enabled"
-    expiration {
-      days = var.retention_days
+    dynamic "expiration" {
+      for_each = var.expiration_enabled ? [1] : []
+      content {
+        days = var.retention_days
+      }
     }
     noncurrent_version_expiration {
       noncurrent_days = var.retention_days

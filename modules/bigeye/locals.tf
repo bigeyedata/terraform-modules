@@ -174,7 +174,7 @@ locals {
       }, {
       # Permanent storage for objects that must not expire (lineage snapshots, dataset exports, etc.)
       "type" : "long-lived"
-      "retention_days" : 1
+      "retention_days" : 90
       "expiration_enabled" : false
     }
     ], var.static_asset_bucket_enabled ? [{
