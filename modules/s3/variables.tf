@@ -10,11 +10,10 @@ variable "tags" {
 }
 
 variable "retention_days" {
-  description = "Retention period in days. Required when expiration_enabled is true."
+  description = "Retention period in days. When expiration_enabled is false, this value is not used but must still be provided."
   type        = number
-  default     = null
   validation {
-    condition     = var.retention_days == null || var.retention_days > 0
+    condition     = var.retention_days > 0
     error_message = "retention_days must be a positive integer."
   }
 }

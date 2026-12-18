@@ -37,10 +37,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
     id     = "ExpireOld"
     status = "Enabled"
     expiration {
-      days = coalesce(var.retention_days, 1)
+      days = var.retention_days
     }
     noncurrent_version_expiration {
-      noncurrent_days = coalesce(var.retention_days, 1)
+      noncurrent_days = var.retention_days
     }
     filter {}
   }
