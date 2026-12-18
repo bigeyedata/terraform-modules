@@ -1,3 +1,19 @@
+# [29.13.0](https://github.com/bigeyedata/deployments-service/compare/v29.12.0...v29.13.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* add moved block for lifecycle configuration count migration ([5b56ff3](https://github.com/bigeyedata/deployments-service/commit/5b56ff3ebb5f4f501dfbfa04a1ffa60cb1e9e4b9))
+* bump modules/s3 required_version to >= 1.1 for moved block support ([782bd9f](https://github.com/bigeyedata/deployments-service/commit/782bd9f8b496500e5c0e74e63df7667a075f7fb5))
+* require retention_days to be a positive integer; remove coalesce fallback ([fb0c3c4](https://github.com/bigeyedata/deployments-service/commit/fb0c3c43a997fcaa08c6ef3827dafb9ca2ebd667))
+
+
+### Features
+
+* add per-stack long-lived S3 bucket with no TTL (ENG-23174) ([17ebfc9](https://github.com/bigeyedata/deployments-service/commit/17ebfc987878e878d31c7487816d413e1e04b765))
+
+
+
 # [29.12.0](https://github.com/bigeyedata/terraform-modules/compare/v29.11.0...v29.12.0) (2026-12-15)
 
 
