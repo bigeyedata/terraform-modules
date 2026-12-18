@@ -10,12 +10,18 @@ variable "tags" {
 }
 
 variable "retention_days" {
-  description = "Retention period in days"
+  description = "Retention period in days. Always applied to noncurrent object versions. Also applied to current versions when expiration_enabled is true."
   type        = number
   validation {
     condition     = var.retention_days > 0
     error_message = "retention_days must be a positive integer."
   }
+}
+
+variable "expiration_enabled" {
+  description = "Whether to expire current object versions after retention_days days. When false, current versions are kept indefinitely; noncurrent versions still expire after retention_days days."
+  type        = bool
+  default     = true
 }
 
 variable "random_bucket_name_suffix_enabled" {
