@@ -1,8 +1,6 @@
 name: test and publish
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 on:
   push:
     branches: [main]
@@ -59,141 +57,29 @@ jobs:
     - name: Terraform lint check
       run: terraform -chdir=${{ matrix.directory }} fmt -check
 
-  publish:
-    name: Publish
+  release:
+    name: Release
     runs-on: ubuntu-latest
     needs:
       - validate
     timeout-minutes: 5
     if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-    outputs:
-      skipped: ${{ steps.changelog.outputs.skipped }}
-      tag: ${{ steps.changelog.outputs.tag }}
+    permissions:
+      id-token: write
+      contents: read
     steps:
-      # v4.2.2
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e
         with:
-          fetch-depth: 0
-      - name: fetch current version
-        id: prevversion
-        run: echo "PREVIOUS_VERSION=v$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
-      - name: print previous version
-        run: echo "${{ steps.prevversion.outputs.PREVIOUS_VERSION }}"
-      - name: set up branch
-        run: |
-          git branch "release-from-${{ github.sha }}" "${{ github.sha }}"
-          git checkout "release-from-${{ github.sha }}"
-      - name: build changelog
-        id: changelog
-        uses: TriPSs/conventional-changelog-action@c6e8c216679c1c923820011e544cbe0e813b8057
-        with:
-          git-branch: "release-from-${{ github.sha }}"
-          create-summary: true
-          skip-git-pull: true
-          release-count: 0
-          input-file: CHANGELOG.md
-      - name: replace tf release version in scripts
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        run: ./scripts/replace-terraform-version.sh "${{ steps.changelog.outputs.tag }}"
-      - name: inspect git status
-        run: |
-          git status
-          git diff | cat
-          git diff HEAD~1 | cat
-      # v5.2.0
-      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        with:
-          create_branch: false
-          branch: "release-from-${{ github.sha }}"
-          commit_message: "chore(release): update example docs to use new version ${{ steps.changelog.outputs.tag }}"
-          file_pattern: examples/**/*
-          skip_fetch: true
-      - name: create PR with release
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        id: create-pr
-        run: gh pr create --base main --head release-from-${{ github.sha }} --title "Add release notes for ${{ steps.changelog.outputs.tag }}" --body "Created by action ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          role-to-assume: arn:aws:iam::021451147547:role/github-terraform-modules-push
+          aws-region: us-west-2
+      - name: Hand the release to deployments-service
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - id: app-token
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          app-id: ${{ vars.DEPLOYMENTS_SERVICE_APP_ID }}
-          private-key: ${{ secrets.DEPLOYMENTS_SERVICE_APP_PRIVATE_KEY }}
-          repositories: |
-            terraform-modules
-            deployments-service
-          permission-pull-requests: write
-          permission-actions: write
-          permission-contents: read
-      - name: approve pr
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
         run: |
-          gh pr review "release-from-${{ github.sha }}" --approve
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-      - name: merge PR with release info
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        id: merge-pr
-        run: |
-          gh pr merge "release-from-${{ github.sha }}" --admin --merge --delete-branch --subject "chore: merge release docs for ${{ steps.changelog.outputs.tag }}"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: create release with last commit
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        # v1.16.0
-        uses: ncipollo/release-action@440c8c1cb0ed28b9f43e4d1d670870f059653174
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ steps.changelog.outputs.tag }}
-          name: ${{ steps.changelog.outputs.tag }}
-          body: ${{ steps.changelog.outputs.clean_changelog }}
-      - name: open the module bump PRs in infra-as-code
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        run: |
-          gh workflow run bump-module.yml -R "bigeyedata/deployments-service" --field "version=${{ steps.changelog.outputs.tag }}"
-        env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-      - name: failure - delete branch and tag
-        if: ${{ failure() && steps.changelog.outputs.skipped == 'false' }}
-        run: |
-          git push -d origin release-from-${{ github.sha }} || echo "failed to delete branch"
-          git push -d origin ${{ steps.changelog.outputs.tag }} || echo "failed to delete tag"
-
-  notify-on-success:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    needs:
-      - publish
-    steps:
-      - name: notify slack
-        if: ${{ needs.publish.outputs.skipped == 'false' }}
-        # v2.0.0
-        uses: slackapi/slack-github-action@485a9d42d3a73031f12ec201c457e2162c45d02d
-        with:
-          method: chat.postMessage
-          token:  ${{ secrets.SLACK_BOT_USER_OAUTH_ACCESS_TOKEN }}
-          payload-templated: true
-          payload: |
-            channel: ${{ vars.SLACK_CHANNEL_ID_SRE }}
-            text: ":shipitparrot: terraform-modules successfully published version ${{ needs.publish.outputs.tag }}. [<${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.publish.outputs.tag }}|Release>]" 
-
-  notify-on-fail:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    needs:
-      - publish
-    if: |
-      always() && needs.publish.result != 'success' && needs.publish.result != 'skipped'
-    steps:
-      - name: Notify on fail
-        # v2.0.0
-        uses: slackapi/slack-github-action@485a9d42d3a73031f12ec201c457e2162c45d02d
-        with:
-          method: chat.postMessage
-          token:  ${{ secrets.SLACK_BOT_USER_OAUTH_ACCESS_TOKEN }}
-          payload-templated: true
-          payload: |
-            channel: ${{ vars.SLACK_CHANNEL_ID_SRE }}            
-            text: ":sadparrot: terraform-modules publish version ${{ needs.publish.outputs.tag }} failed. [<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}| GH Action>]"
+          detail=$(jq -cn --arg sha "$SHA" --arg actor "$ACTOR" '{sha: $sha, actor: $actor}')
+          entries=$(jq -cn --arg detail "$detail" '[{Source: "bigeye.terraform-modules", DetailType: "Push", Detail: $detail}]')
+          result=$(aws events put-events --entries "$entries")
+          echo "$result"
+          [ "$(jq .FailedEntryCount <<<"$result")" = 0 ]
