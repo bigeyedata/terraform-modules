@@ -719,6 +719,7 @@ module "temporalui" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["temporalui"] : null
   healthcheck_path                       = "/"
   healthcheck_interval                   = 15
   healthcheck_unhealthy_threshold        = 3
