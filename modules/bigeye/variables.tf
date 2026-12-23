@@ -96,6 +96,24 @@ variable "external_restricted_paths_allowed_cidrs" {
   default     = []
 }
 
+variable "internal_restricted_paths" {
+  description = "Path patterns on the internal load balancer that internal_restricted_denied_cidrs get a 403 for, on every service host except datawatch and web, which haproxy forwards public traffic to"
+  type        = list(string)
+  default     = []
+}
+
+variable "internal_restricted_denied_cidrs" {
+  description = "Source CIDRs that get a 403 for internal_restricted_paths and, when internal_restrict_temporal_ui is true, for the Temporal UI host on the internal load balancer"
+  type        = list(string)
+  default     = []
+}
+
+variable "internal_restrict_temporal_ui" {
+  description = "Return a 403 for the Temporal UI host on the internal load balancer to sources in internal_restricted_denied_cidrs"
+  type        = bool
+  default     = false
+}
+
 variable "external_additional_security_group_ids" {
   description = "Additional security group ids to attach to internal load balancers"
   type        = list(string)

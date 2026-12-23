@@ -1076,6 +1076,7 @@ module "web" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["web"] : null
   healthcheck_path                       = "/next-status"
   healthcheck_interval                   = 15
   healthcheck_unhealthy_threshold        = 3
@@ -1373,6 +1374,7 @@ module "monocle" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["monocle"] : null
   healthcheck_path                       = "/health"
   healthcheck_unhealthy_threshold        = 5
   lb_deregistration_delay                = 30
@@ -1526,6 +1528,7 @@ module "toretto" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["toretto"] : null
   healthcheck_path                       = "/health"
 
   # Task settings
@@ -2231,6 +2234,7 @@ module "datawatch" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["datawatch"] : null
   healthcheck_path                       = "/health"
   healthcheck_grace_period               = 300
   healthcheck_unhealthy_threshold        = 5
@@ -2360,6 +2364,7 @@ module "datawork" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["datawork"] : null
   healthcheck_path                       = "/health"
   healthcheck_interval                   = 90
   lb_deregistration_delay                = 120
@@ -2473,6 +2478,7 @@ module "backfillwork" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["backfillwork"] : null
   healthcheck_path                       = "/health"
   healthcheck_interval                   = 90
 
@@ -2552,6 +2558,7 @@ module "indexwork" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["indexwork"] : null
   healthcheck_path                       = "/health"
   healthcheck_interval                   = 90
 
@@ -2635,6 +2642,7 @@ module "lineagework" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["lineagework"] : null
   healthcheck_path                       = "/health"
   healthcheck_interval                   = 90
   lb_deregistration_delay                = 120
@@ -2724,6 +2732,7 @@ module "metricwork" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["metricwork"] : null
   healthcheck_path                       = "/health"
   healthcheck_interval                   = 90
   lb_deregistration_delay                = 120
@@ -2812,6 +2821,7 @@ module "internalapi" {
   centralized_lb_arn                     = aws_lb.internal_alb.arn
   centralized_lb_security_group_ids      = local.internal_alb_security_group_ids
   centralized_lb_https_listener_rule_arn = aws_lb_listener.https_internal.arn
+  centralized_lb_listener_rule_priority  = local.internal_restrictions_enabled ? local.internal_service_rule_priorities["internalapi"] : null
   healthcheck_path                       = "/health"
   healthcheck_grace_period               = 300
   healthcheck_unhealthy_threshold        = 5
