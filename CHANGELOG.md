@@ -1,3 +1,12 @@
+## [29.13.1](https://github.com/bigeyedata/deployments-service/compare/v29.13.0...v29.13.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* let stacks block admin, signup and temporal ui on the internal lb from inside the vpc ([#847](https://github.com/bigeyedata/deployments-service/issues/847)) ([6a44a9e](https://github.com/bigeyedata/deployments-service/commit/6a44a9e5f96d0f0e03d095a427727acbaed5cb06))
+
+
+
 # [29.13.0](https://github.com/bigeyedata/deployments-service/compare/v29.12.0...v29.13.0) (2026-12-18)
 
 
